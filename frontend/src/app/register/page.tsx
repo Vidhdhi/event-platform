@@ -1,16 +1,27 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, Suspense, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/lib/auth";
 import AuthShell from "@/components/AuthShell";
 import PasswordField from "@/components/PasswordField";
 
 export default function RegisterPage() {
+  return (
+    <Suspense>
+      <RegisterForm />
+    </Suspense>
+  );
+}
+
+function RegisterForm() {
   const { register } = useAuth();
   const router = useRouter();
-  const [role, setRole] = useState<"user" | "vendor">("user");
+  const params = useSearchParams();
+  const [role, setRole] = useState<"user" | "vendor">(
+    params.get("role") === "vendor" ? "vendor" : "user"
+  );
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -90,6 +101,7 @@ export default function RegisterPage() {
           minLength={8}
           value={password}
           onChange={setPassword}
+          autoComplete="new-password"
         />
 
         {role === "vendor" && (

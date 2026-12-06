@@ -43,6 +43,7 @@ const authLimiter = rateLimit({
 });
 app.use("/auth/login", authLimiter);
 app.use("/auth/register", authLimiter);
+app.use("/auth/change-password", authLimiter);
 
 app.use("/auth", authRoutes);
 app.use("/events", eventRoutes);

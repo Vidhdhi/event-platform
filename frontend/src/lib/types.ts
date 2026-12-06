@@ -26,6 +26,8 @@ export interface Recommendation extends Service {
   reasons: string[];
 }
 
+export type EventType = "wedding" | "birthday" | "corporate" | "other";
+
 export interface EventSummary {
   event_id: string;
   title: string;
@@ -34,6 +36,62 @@ export interface EventSummary {
   city: string;
   guest_count: number;
   total_budget: string;
+  created_at?: string;
+}
+
+// GET /events adds spending, booking and checklist totals
+export interface EventListItem extends EventSummary {
+  spent: number;
+  pending_bookings: number;
+  confirmed_bookings: number;
+  tasks_total: number;
+  tasks_done: number;
+}
+
+export interface Task {
+  task_id: string;
+  event_id: string;
+  title: string;
+  due_date: string | null; // YYYY-MM-DD
+  done: boolean;
+  created_at: string;
+}
+
+export interface UpcomingTask {
+  task_id: string;
+  title: string;
+  due_date: string | null;
+  done: boolean;
+  event_id: string;
+  event_title: string;
+  event_type: string;
+  event_date: string;
+}
+
+export interface BudgetLine {
+  booking_id: string;
+  category: string;
+  title: string;
+  amount: string;
+  status: string;
+}
+
+export interface ManualItem {
+  item_id: string;
+  category: string;
+  amount: string;
+  note: string | null;
+}
+
+export interface Budget {
+  totalBudget: number;
+  allocated: number;
+  remainingBalance: number;
+  pendingTotal: number;
+  overBudget: boolean;
+  confirmedBookings: BudgetLine[];
+  pendingBookings: BudgetLine[];
+  manualItems: ManualItem[];
 }
 
 export interface BookingSummary {

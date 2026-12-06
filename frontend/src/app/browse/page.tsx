@@ -109,8 +109,9 @@ function BrowseContent() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold">Find vendors</h1>
+      <div className="mb-8">
+        <p className="section-kicker">Marketplace</p>
+        <h1 className="page-title mt-2">Find vendors</h1>
         <p className="muted mt-1">
           Search every vendor on the platform, or open an event to see the ones
           ranked for it.
