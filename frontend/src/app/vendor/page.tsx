@@ -1,13 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import Protected from "@/components/Protected";
 import StatusChip from "@/components/StatusChip";
 import ServiceCard from "@/components/ServiceCard";
 import ServiceForm from "@/components/ServiceForm";
 import { useAuth } from "@/lib/auth";
 import { api } from "@/lib/api";
-import { daysUntil, dueLabel, formatDate, money } from "@/lib/format";
+import { daysUntil, dueLabel, formatDate, greeting, money, moneyShort } from "@/lib/format";
 import { typeChip } from "@/lib/ui";
 import type { BookingDetail, Service } from "@/lib/types";
 
@@ -134,40 +135,54 @@ function VendorContent() {
   const visible = list.filter((b) => matches(b, filter));
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold">Hi {user?.name.split(" ")[0]}</h1>
-          <p className="muted mt-1">
-            {bookings
-              ? pending > 0
-                ? `${pending} ${pending === 1 ? "request is" : "requests are"} waiting for your answer.`
-                : "No requests are waiting for you."
-              : "Loading your requests..."}
-          </p>
+    <main className="mx-auto max-w-7xl px-5 py-8">
+      <section className="welcome">
+        <div aria-hidden="true" className="welcome-orb welcome-orb-a" />
+        <div aria-hidden="true" className="welcome-orb welcome-orb-b" />
+        <div className="relative flex flex-wrap items-end justify-between gap-6 p-7 sm:p-10">
+          <div>
+            <p className="section-kicker text-teal-300!">Vendor dashboard</p>
+            <h1 className="mt-2 text-3xl font-extrabold text-white sm:text-5xl">
+              {greeting()}, {user?.name.split(" ")[0]}
+            </h1>
+            <p className="mt-3 max-w-lg text-white/75">
+              {bookings
+                ? pending > 0
+                  ? `${pending} ${pending === 1 ? "request is" : "requests are"} waiting for your answer.`
+                  : "No requests are waiting for you."
+                : "Loading your requests..."}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <button className="btn btn-white" onClick={() => setForm("new")}>
+              <span aria-hidden="true">+</span> Add service
+            </button>
+            <Link href="/profile" className="btn btn-outline-light">Business profile</Link>
+          </div>
         </div>
-        <button className="btn" onClick={() => setForm("new")}>
-          Add service
-        </button>
-      </div>
+      </section>
 
       {/* Stats */}
-      <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div className="stat">
-          <p className="stat-label">Pending requests</p>
-          <p className="stat-value">{pending}</p>
-        </div>
-        <div className="stat">
-          <p className="stat-label">Accepted</p>
-          <p className="stat-value">{accepted}</p>
-        </div>
-        <div className="stat">
-          <p className="stat-label">Completed</p>
-          <p className="stat-value">{completed}</p>
-        </div>
-        <div className="stat stat-good">
-          <p className="stat-label">Confirmed value</p>
-          <p className="stat-value">{money(confirmedValue)}</p>
+      <div className="mb-8 mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <button className="kpi text-left" onClick={() => { setTab("requests"); setFilter("pending"); }}>
+          <span className="kpi-icon bg-amber-100 text-amber-700" aria-hidden="true">✉</span>
+          <span className="kpi-label">Pending requests</span>
+          <span className="kpi-value">{pending}</span>
+        </button>
+        <button className="kpi text-left" onClick={() => { setTab("requests"); setFilter("accepted"); }}>
+          <span className="kpi-icon bg-violet-100 text-violet-700" aria-hidden="true">◷</span>
+          <span className="kpi-label">Accepted</span>
+          <span className="kpi-value">{accepted}</span>
+        </button>
+        <button className="kpi text-left" onClick={() => { setTab("requests"); setFilter("completed"); }}>
+          <span className="kpi-icon bg-emerald-100 text-emerald-700" aria-hidden="true">✓</span>
+          <span className="kpi-label">Completed</span>
+          <span className="kpi-value">{completed}</span>
+        </button>
+        <div className="kpi">
+          <span className="kpi-icon bg-teal-100 text-teal-700" aria-hidden="true">◎</span>
+          <span className="kpi-label">Confirmed value</span>
+          <span className="kpi-value text-[var(--good)]">{moneyShort(confirmedValue)}</span>
         </div>
       </div>
 

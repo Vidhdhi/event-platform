@@ -1,6 +1,6 @@
 -- Re-runnable in development: wipes and rebuilds everything
 DROP VIEW  IF EXISTS service_ratings;
-DROP TABLE IF EXISTS notifications, budget_items, reviews, bookings, events, services, vendors, users CASCADE;
+DROP TABLE IF EXISTS event_tasks, notifications, budget_items, reviews, bookings, events, services, vendors, users CASCADE;
 DROP TYPE  IF EXISTS user_role, booking_status;
 
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";

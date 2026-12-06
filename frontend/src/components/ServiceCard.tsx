@@ -1,8 +1,8 @@
 import { ReactNode } from "react";
-import { CATEGORY_ICONS } from "@/lib/constants";
 import { money } from "@/lib/format";
 import type { Recommendation, Service } from "@/lib/types";
 import ReviewsButton from "./ReviewsButton";
+import ServiceCover from "./ServiceCover";
 const PARTS = [
   { key: "budget", label: "Budget" },
   { key: "location", label: "Location" },
@@ -31,14 +31,12 @@ export default function ServiceCard({
   action?: ReactNode;
 }) {
   return (
-    <article className="card flex flex-col gap-3">
+    <article className="card card-link flex flex-col gap-3 overflow-hidden">
+      <div className="cover mb-1!">
+        <ServiceCover category={service.category} imageUrls={service.image_urls} />
+        <span className="chip chip-other cover-badge normal-case">{service.category}</span>
+      </div>
       <div className="flex items-start gap-3">
-        <span
-          aria-hidden="true"
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-violet-100 text-xl"
-        >
-          {CATEGORY_ICONS[service.category] ?? "✨"}
-        </span>
         <div className="min-w-0 flex-1">
           <h3 className="font-semibold leading-snug">{service.title}</h3>
           <p className="muted text-sm">
@@ -53,11 +51,11 @@ export default function ServiceCard({
       )}
 
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <span className="font-bold">{money(service.price)}</span>
+        <span className="text-base font-bold">{money(service.price)}</span>
         {service.is_negotiable && (
           <span className="chip chip-birthday">Negotiable</span>
         )}
-               <ReviewsButton
+        <ReviewsButton
           serviceId={service.service_id}
           title={service.title}
           average={service.average_rating}

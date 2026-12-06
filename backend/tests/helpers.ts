@@ -20,7 +20,7 @@ export async function resetDb() {
     throw new Error("Refusing to reset a database that is not a test database");
   }
   await pool.query(
-    "TRUNCATE notifications, budget_items, reviews, bookings, events, services, vendors, users CASCADE"
+    "TRUNCATE event_tasks, notifications, budget_items, reviews, bookings, events, services, vendors, users CASCADE"
   );
 }
 
